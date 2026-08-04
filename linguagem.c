@@ -3,29 +3,36 @@
 #include <time.h>
 
 int main() {
-    int secreto, chute, tentativas = 0;
+    int numero_secreto, palpite, tentativas = 0;
     
-    // Gera um número aleatório entre 1 e 100
+    // Inicializa a semente do gerador de números aleatórios
     srand(time(NULL));
-    secreto = rand() % 100 + 1;
+    numero_secreto = rand() % 100 + 1;
     
-    printf("=== JOGO DA ADIVINHACAO ===\n");
-    printf("Tente adivinhar um numero entre 1 e 100.\n\n");
+    printf("Adivinhe o numero (entre 1 e 100):\n");
     
     do {
-        printf("Digite seu chute: ");
-        scanf("%d", &chute);
-        tentativas++;
+        printf("Seu palpite: ");
         
-        if (chute > secreto) {
-            printf("Muito alto! Tente um numero menor.\n\n");
-        } else if (chute < secreto) {
-            printf("Muito baixo! Tente um numero maior.\n\n");
-        } else {
-            printf("\nParabens! Voce acertou em %d tentativas!\n", tentativas);
+        // Verifica se o usuário digitou um número válido
+        if (scanf("%d", &palpite) != 1) {
+            printf("Por favor, digite apenas numeros inteiros!\n");
+            
+            // Limpa o buffer do teclado para evitar loop infinito
+            while (getchar() != '\n');
+            continue;
         }
         
-    } while (chute != secreto);
+        tentativas++;
+        
+        if (palpite > numero_secreto) {
+            printf("Muito alto! Tente um menor.\n");
+        } else if (palpite < numero_secreto) {
+            printf("Muito baixo! Tente um maior.\n");
+        } else {
+            printf("Parabens! Voce acertou em %d tentativas.\n", tentativas);
+        }
+    } while (palpite != numero_secreto);
     
     return 0;
 }
